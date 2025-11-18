@@ -1,3 +1,25 @@
+Q1: How AI-driven code generation tools (e.g., GitHub Copilot) reduce development time. What are their limitations?
+AI code assistants reduce developer time by: (a) auto-completing boilerplate and repetitive code, (b) suggesting idiomatic usage of libraries and APIs, (c) surfacing likely fixes and snippets during explorative coding, and (d) accelerating prototyping. They increase velocity in small tasks (tests, data munging, CRUD endpoints) and can reduce context switching by keeping suggestions inline.
+Limitations: (1) hallucination — suggestions may compile but be logically incorrect or insecure; (2) lack of project-specific context — suggestions can ignore architecture or constraints; (3) bias toward common patterns — may propagate anti-patterns; (4) licensing / IP concerns for generated snippets; (5) over-reliance reduces learning: developers may accept suboptimal code. So use them as assistants, not autopilots — always review, test, and adapt suggestions.
+Q2: Compare supervised and unsupervised learning in automated bug detection.
+Supervised approaches train on labeled examples (buggy vs non-buggy code lines/commits). They can achieve high precision when labeled data quality is good, and support predictive alerts (e.g., classifiers on static-analysis features, test-failure signals). Requirements: annotated historical bugs, class balance, feature engineering.
+ Unsupervised methods detect anomalies or patterns without labels (e.g., clustering similar code, or anomaly detection on runtime metrics, unusual commit patterns). They find novel or previously unseen bug types but produce more false positives and require careful thresholding. Hybrid approaches (unsupervised to find candidates, then human-labeling for supervised retraining) work well.
+
+Q3: Why is bias mitigation critical when using AI for UX personalization?
+Personalization shapes content, pricing, offers and can amplify biases. If training data reflects historical under- or over-servicing of groups, the personalization model can systematically disadvantage users (e.g., fewer promotions to certain demographics, worse recommendations). This harms fairness, customer retention and legal compliance. Mitigation ensures equitable experience, preserves brand trust, and prevents feedback loops where biased personalization creates skewed future data. Techniques: fairness-aware training, group-aware evaluation, human review, and monitoring.
+
+2. Case Study Analysis — AI in DevOps: Automating Deployment Pipelines
+How AIOps improves deployment efficiency? Two examples
+Automated root-cause triage and rollbacks
+ AIOps platforms analyze telemetry (logs, traces, metrics) in real time, detect anomalies after a deployment, and correlate them to recent commits or infra changes. Example: when latency spikes post-deploy, the system automatically highlights the most suspicious service/commit via causal inference and triggers an automated rollback or throttled canary rollouts. This reduces mean-time-to-detect and recover (MTTD/MTTR) and prevents extended outages.
+
+
+Dynamic pipeline optimization (canary & progressive rollout automation)
+ AIOps can learn safe rollout policies by analyzing historical deployments and user impact. It orchestrates progressive delivery: auto-adjusting canary sizes, pausing rollouts when health signals degrade, and auto-promoting when metrics meet thresholds. This reduces manual gates, speeds deployments with lower risk, and frees SREs to focus on strategic work.
+
+
+
+
 
 Task 1 — AI-Powered Code Completion
 Both implementations rely on Python’s built-in sorted() and therefore share the same time complexity: O(nlog⁡n)O(n \log n)O(nlogn) comparisons for nnn items (plus cost of key extraction). The manual version uses dict.get() and returns tuples (missing_flag, value) so that dictionaries missing the key are placed after those with a value; this fails softly, preserving execution but potentially hiding data quality issues. It is convenient for exploratory scripts where not all records contain the key.
